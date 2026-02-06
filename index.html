@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlueWave Pools | Pool Service & Maintenance</title>
+    <meta name="description" content="Professional pool cleaning and maintenance. Weekly service, repairs, equipment installation. Crystal clear water guaranteed.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --blue: #0EA5E9;
+            --blue-dark: #0369A1;
+            --blue-light: #E0F2FE;
+            --navy: #0F172A;
+            --gray: #64748B;
+        }
+        
+        body {
+            font-family: 'Outfit', -apple-system, sans-serif;
+            background: white;
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            left: -10%;
+            right: -10%;
+            height: 50%;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 100 Q300 150 600 100 T1200 100 V200 H0Z' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E") repeat-x;
+            background-size: 1200px 200px;
+            animation: wave 10s linear infinite;
+        }
+        
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-1200px); }
+        }
+        
+        .logo-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.95;
+            margin-bottom: 2.5rem;
+            max-width: 450px;
+        }
+        
+        .cta-button {
+            background: white;
+            color: var(--blue-dark);
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .phone {
+            margin-top: 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: white;
+            text-decoration: none;
+            opacity: 0.95;
+        }
+        
+        /* Services */
+        .services {
+            padding: 5rem 2rem;
+            background: var(--blue-light);
+        }
+        
+        .services h2 {
+            text-align: center;
+            font-size: 2.25rem;
+            margin-bottom: 3rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+        
+        .service-card .icon {
+            width: 70px;
+            height: 70px;
+            background: var(--blue-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .service-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        /* Plans */
+        .plans {
+            padding: 5rem 2rem;
+            background: white;
+        }
+        
+        .plans h2 {
+            text-align: center;
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        .plans .subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 3rem;
+        }
+        
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .plan-card {
+            border: 2px solid #E2E8F0;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .plan-card:hover {
+            border-color: var(--blue);
+        }
+        
+        .plan-card.featured {
+            border-color: var(--blue);
+            background: var(--blue-light);
+        }
+        
+        .plan-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .plan-card .frequency {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .plan-card .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--blue);
+            margin-bottom: 0.25rem;
+        }
+        
+        .plan-card .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--gray);
+        }
+        
+        .plan-card ul {
+            list-style: none;
+            text-align: left;
+            margin: 1.5rem 0;
+        }
+        
+        .plan-card ul li {
+            padding: 0.5rem 0;
+            font-size: 0.95rem;
+            color: var(--navy);
+        }
+        
+        .plan-card ul li::before {
+            content: '✓ ';
+            color: var(--blue);
+            font-weight: bold;
+        }
+        
+        /* Guarantee */
+        .guarantee {
+            padding: 4rem 2rem;
+            background: var(--navy);
+            color: white;
+            text-align: center;
+        }
+        
+        .guarantee h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .guarantee p {
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        /* CTA */
+        .cta-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+            text-align: center;
+            color: white;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            margin-bottom: 2rem;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            background: var(--navy);
+            color: #64748B;
+            font-size: 0.85rem;
+        }
+        
+        footer a {
+            color: var(--blue);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="logo-icon">🏊</div>
+        <h1>BlueWave Pools</h1>
+        <p class="tagline">Crystal clear water, worry-free ownership. Professional pool service you can count on.</p>
+        <a href="sms:+14155551234?body=Hi, I need pool service" class="cta-button">Get a Free Quote</a>
+        <a href="tel:+14155551234" class="phone">(415) 555-1234</a>
+    </section>
+    
+    <section class="services">
+        <h2>What We Do</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="icon">🧹</div>
+                <h3>Weekly Cleaning</h3>
+                <p>Skim, brush, vacuum. Chemical balance. Filter maintenance. Every week.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">🔧</div>
+                <h3>Equipment Repair</h3>
+                <p>Pumps, filters, heaters, automation. Fast diagnosis, lasting repairs.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">🌊</div>
+                <h3>Green to Clean</h3>
+                <p>Algae takeover? We'll restore your pool to sparkling blue in days.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">⚡</div>
+                <h3>Equipment Install</h3>
+                <p>Upgrades, new pumps, salt systems, LED lighting. Professional installation.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="plans">
+        <h2>Service Plans</h2>
+        <p class="subtitle">Choose the level of care that's right for your pool</p>
+        <div class="plans-grid">
+            <div class="plan-card">
+                <h3>Essential</h3>
+                <div class="frequency">Weekly Service</div>
+                <div class="price">$149 <span>/ month</span></div>
+                <ul>
+                    <li>Skim surface & empty baskets</li>
+                    <li>Brush walls & tiles</li>
+                    <li>Test & balance chemicals</li>
+                    <li>Check equipment</li>
+                </ul>
+                <a href="sms:+14155551234?body=I'm interested in the Essential plan" class="cta-button" style="padding: 0.75rem 1.5rem; font-size: 1rem;">Get Started</a>
+            </div>
+            <div class="plan-card featured">
+                <h3>Complete</h3>
+                <div class="frequency">Weekly Service</div>
+                <div class="price">$199 <span>/ month</span></div>
+                <ul>
+                    <li>Everything in Essential</li>
+                    <li>Full vacuum service</li>
+                    <li>Filter cleaning (monthly)</li>
+                    <li>Priority scheduling</li>
+                </ul>
+                <a href="sms:+14155551234?body=I'm interested in the Complete plan" class="cta-button" style="padding: 0.75rem 1.5rem; font-size: 1rem;">Get Started</a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="guarantee">
+        <h2>💧 Crystal Clear Guarantee</h2>
+        <p>If your pool isn't sparkling after our visit, we'll come back and make it right — free of charge. That's our promise.</p>
+    </section>
+    
+    <section class="cta-section">
+        <h2>Ready to dive in?</h2>
+        <p>Text us your address and we'll schedule a free pool assessment.</p>
+        <a href="sms:+14155551234?body=Hi, I need pool service at" class="cta-button">Text for Free Quote</a>
+    </section>
+    
+    <footer>
+        <p>BlueWave Pools · Licensed & Insured · Bay Area</p>
+        <p style="margin-top: 0.5rem;">Site powered by <a href="https://textmarco.com">Text Marco</a></p>
+    </footer>
+</body>
+</html>
